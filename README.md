@@ -1,1 +1,27 @@
-# MJ---Treehouse-Survival
+# Treehouse survival
+
+A 2D bird's-eye survival game for one or more players. You start in a forest with a sword and a tree house.
+
+- Hunt animals for meat, chop trees, and earn better swords by collecting materials
+- Fight armed trolls near the bridges, and spiders and slimes at night
+- Take the sleeping dragons' treasure, and spend your gold at the shop
+- Climb the mountain and beat the evil wizard to win fire, lightning and magic potato spells
+
+## Play
+
+The whole game is `index.html`. Run `npm start` and open the address it prints, or host the folder on GitHub Pages.
+
+**Playing together:** press *Invite friends* and send the link. Everyone with the same link is in the same forest.
+Players' browsers connect directly to each other using [PeerJS](https://peerjs.com) and its free public server, so no account or server of your own is needed. A direct connection lets the players' browsers see each other's internet address, so share the link only with people you know.
+
+Progress is saved in each player's own browser.
+
+## Change the game
+
+Most numbers are near the top of the script in `index.html`, under "rules you can tune": monster health, sword damage, day length and so on. Shop prices are in `GOODS`, and the wizard's spells are in `SPELLS`.
+
+## Test
+
+`npm install`, `npx playwright install chromium`, then `npm test`. Each line prints PASS or FAIL.
+
+`peerjs.min.js` is PeerJS 1.5.5 (MIT, see `peerjs.LICENSE.txt`).

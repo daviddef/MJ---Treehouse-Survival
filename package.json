@@ -1,0 +1,10 @@
+{
+  "name": "treehouse-survival",
+  "private": true,
+  "description": "A 2D bird's-eye multiplayer survival game",
+  "scripts": {
+    "start": "npx http-server . -c-1",
+    "test": "for f in tests/*.cjs; do echo \"== $f\"; node $f; done"
+  },
+  "devDependencies": { "peer": "^1.0.2", "playwright": "^1.50.0" }
+}
