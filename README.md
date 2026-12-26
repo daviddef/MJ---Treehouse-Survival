@@ -14,6 +14,8 @@ The whole game is `index.html`. Run `npm start` and open the address it prints, 
 **Playing together:** press *Invite friends* and send the link. Everyone with the same link is in the same forest.
 Players' browsers connect directly to each other using [PeerJS](https://peerjs.com) and its free public server, so no account or server of your own is needed. A direct connection lets the players' browsers see each other's internet address, so share the link only with people you know.
 
+**Playing with anyone online:** press *Play with anyone online* to join the open forest, which holds up to eight players before a new one starts. There is no chat. Everyone gets a made-up animal name, typed names are never sent, and traffic goes through PeerJS's public relay so players can't see each other's internet address.
+
 Progress is saved in each player's own browser.
 
 ## Change the game
