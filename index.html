@@ -85,7 +85,7 @@ h1{font:700 clamp(50px,8vw,84px)/.9 'Barlow Condensed',Nunito,sans-serif;margin:
  <label for="name">Your name in the game</label><input id="name" maxlength="14" placeholder="Explorer">
  <button id="go">Enter the forest</button><button id="mode" type="button" hidden></button><button id="fresh" type="button" hidden>Start over from day 1</button>
  <p id="net">Looking for other players…</p>
- <dl id="keys"><dt><kbd>W A S D</kbd></dt><dd>Move, hold <kbd>Shift</kbd> to run</dd><dt><kbd>Space</kbd></dt><dd>Swing your sword, or click</dd><dt><kbd>1</kbd> to <kbd>6</kbd></dt><dd>Cast the spells you have discovered</dd><dt><kbd>B</kbd></dt><dd>Build fences, fires, towers and a boat</dd><dt><kbd>P</kbd></dt><dd>Tell your dragon what to do</dd><dt><kbd>F</kbd></dt><dd>Eat meat or berries</dd><dt><kbd>U</kbd></dt><dd>Upgrade your house and health, at the tree house</dd><dt><kbd>E</kbd></dt><dd>Open treasure, talk, shop, sleep, tame a dragon</dd><dt><kbd>H</kbd></dt><dd>Call friends for backup</dd><dt><kbd>M</kbd></dt><dd>Map of the places you have explored</dd><dt><kbd>V</kbd></dt><dd>Sound on or off</dd></dl>
+ <dl id="keys"><dt><kbd>W A S D</kbd></dt><dd>Move, or right click where you want to go. Hold <kbd>Shift</kbd> to run</dd><dt><kbd>Space</kbd></dt><dd>Swing your sword, or click</dd><dt><kbd>1</kbd> to <kbd>6</kbd></dt><dd>Cast the spells you have discovered</dd><dt><kbd>B</kbd></dt><dd>Build fences, fires, towers and a boat</dd><dt><kbd>P</kbd></dt><dd>Tell your dragon what to do</dd><dt><kbd>F</kbd></dt><dd>Eat meat or berries</dd><dt><kbd>U</kbd></dt><dd>Upgrade your house and health, at the tree house</dd><dt><kbd>E</kbd></dt><dd>Open treasure, talk, shop, sleep, tame a dragon</dd><dt><kbd>H</kbd></dt><dd>Call friends for backup</dd><dt><kbd>M</kbd></dt><dd>Map of the places you have explored</dd><dt><kbd>V</kbd></dt><dd>Sound on or off</dd></dl>
 </form></div>
 <div id="right"><claude-share></claude-share><div id="team"></div></div>
 <script>
@@ -813,11 +813,13 @@ const keys=new Set(),mouse={x:0,y:0,t:-9,down:false},stick={x:0,y:0,id:null};let
 const MOVE={KeyW:[0,-1],ArrowUp:[0,-1],KeyS:[0,1],ArrowDown:[0,1],KeyA:[-1,0],ArrowLeft:[-1,0],KeyD:[1,0],ArrowRight:[1,0]};
 addEventListener('keydown',e=>{if(!started||e.ctrlKey||e.metaKey||e.altKey)return;if(MOVE[e.code]||e.code==='Space')e.preventDefault();if(e.repeat)return;keys.add(e.code);wake();
  if(e.code==='KeyF')eat();if(e.code==='KeyH')callHelp();if(e.code==='KeyG')goHelp();if(e.code==='KeyE')useE();if(e.code==='KeyM')mapGo(!mapOn);if(e.code==='KeyU')upsGo(!upsOn);if(e.code==='Escape'){mapGo(false);shopGo(false);upsGo(false);panGo('');planGo(null)}if(e.code==='KeyX')drink();const dg=['Digit1','Digit2','Digit3','Digit4','Digit5','Digit6'].indexOf(e.code);if(e.code==='KeyB')plan?planGo(null):panGo(panOn==='build'?'':'build');if(e.code==='KeyP')panGo(panOn==='pet'?'':'pet');if(dg>=0)cast(dg);if(e.code==='KeyV'){setMute(!mute);toast(mute?'Sound off':'Sound on')}});
-$('soundb').onclick=()=>{wake();setMute(!mute)};setMute(mute);addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>{keys.clear();mouse.down=false});
+$('soundb').onclick=()=>{wake();setMute(!mute)};setMute(mute);addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>{keys.clear();mouse.down=mouse.walk=false;goal=null});
 const C=$('c');C.addEventListener('contextmenu',e=>e.preventDefault());
-C.addEventListener('pointerdown',e=>{if(!started)return;wake();if(e.pointerType==='touch'){document.body.classList.add('touch');if(stick.id==null&&e.clientX<innerWidth*.6){stick.id=e.pointerId;stick.ox=e.clientX;stick.oy=e.clientY;C.setPointerCapture(e.pointerId);const s=$('stick').style;s.left=e.clientX-58+'px';s.top=e.clientY-58+'px';s.bottom='auto'}}else{mouse.down=true;mouse.x=e.clientX;mouse.y=e.clientY;mouse.t=time}});
-addEventListener('pointermove',e=>{if(e.pointerId===stick.id){const dx=e.clientX-stick.ox,dy=e.clientY-stick.oy,d=hypot(dx,dy)||1,m=min(1,d/46);stick.x=dx/d*m;stick.y=dy/d*m;$('stick').firstChild.style.transform=`translate(${stick.x*34}px,${stick.y*34}px)`}else if(e.pointerType!=='touch'){mouse.x=e.clientX;mouse.y=e.clientY;mouse.t=time}});
-const up=e=>{if(e.pointerId===stick.id){stick.id=null;stick.x=stick.y=0;$('stick').removeAttribute('style');$('stick').firstChild.style.transform=''}else if(e.pointerType!=='touch')mouse.down=false};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+C.addEventListener('pointerdown',e=>{if(!started)return;wake();if(e.pointerType==='touch'){document.body.classList.add('touch');if(stick.id==null&&e.clientX<innerWidth*.6){stick.id=e.pointerId;stick.ox=e.clientX;stick.oy=e.clientY;C.setPointerCapture(e.pointerId);const s=$('stick').style;s.left=e.clientX-58+'px';s.top=e.clientY-58+'px';s.bottom='auto'}}else{mouse.x=e.clientX;mouse.y=e.clientY;mouse.t=time;buttons(e)}});
+// left button swings; right button walks to where you point, and keeps following while it is held
+let goal=null;const buttons=e=>{mouse.down=!!(e.buttons&1);const w=!!(e.buttons&2);if(w){goal={x:(e.clientX-innerWidth/2)/Z+cam.x,y:(e.clientY-innerHeight/2)/Z+cam.y,d:1e9,s:0};if(!mouse.walk)rings.push({...goal,t:0})}mouse.walk=w},rings=[];
+addEventListener('pointermove',e=>{if(e.pointerId===stick.id){const dx=e.clientX-stick.ox,dy=e.clientY-stick.oy,d=hypot(dx,dy)||1,m=min(1,d/46);stick.x=dx/d*m;stick.y=dy/d*m;$('stick').firstChild.style.transform=`translate(${stick.x*34}px,${stick.y*34}px)`}else if(e.pointerType!=='touch'){mouse.x=e.clientX;mouse.y=e.clientY;mouse.t=time;if(started&&(mouse.down||mouse.walk||e.target===C))buttons(e)}});
+const up=e=>{if(e.pointerId===stick.id){stick.id=null;stick.x=stick.y=0;$('stick').removeAttribute('style');$('stick').firstChild.style.transform=''}else if(e.pointerType!=='touch')mouse.down=mouse.walk=false};addEventListener('pointerup',up);addEventListener('pointercancel',up);
 $('bswing').onpointerdown=()=>{swBtn=swTap=true;wake()};for(const k of['pointerup','pointercancel','pointerleave'])$('bswing').addEventListener(k,()=>swBtn=false);
 $('beat').onclick=()=>eat();$('brun').onclick=()=>{runBtn=!runBtn;$('brun').classList.toggle('on',runBtn)};
 if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
@@ -887,9 +889,10 @@ let inside=null,rockN=[0,0],dripT=2,quakeT=0;const wild=dt=>{inside=me.house?nul
  const safe=me.relics&1;if(me.dead>0||me.house)return;if(!safe&&lavaAt(me.x,me.y)<-4){if(hear('d',14)){sfx('sizzle');float(me.x,me.y-46,'Hot lava!','#ffb060')}}
  VOLC.forEach((v,i)=>{const far=hypot(me.x-v.x,me.y-v.y),n=floor((W.t-FALL)/SLOT);if(abs(n-rockN[i])>8)rockN[i]=n;while(rockN[i]<n){const m=++rockN[i];if(far>2000||!((m*SLOT+i*23)%46<13))continue;const[x,y]=rockOf(i,m);puff(x,y,'#ff8a3c',9);sfx('burst',{x,y},.8,.85);if(hypot(x-me.x,y-me.y)<700)shake=max(shake,3);if(!safe&&!inside&&hypot(x-me.x,y-me.y)<58)hear('d',18)}if(far<1900&&erupting(i)&&(quakeT-=dt)<0){quakeT=2.6;sfx('quake',{x:me.x+(v.x-me.x)*.25,y:me.y+(v.y-me.y)*.25})}});
  PLACES.forEach((p,i)=>{if(!(me.found&1<<i)&&(p.cave?inside===CAVES[i-VOLC.length-CITIES.length]:hypot(me.x-p.x,me.y-p.y)<p.r)){me.found|=1<<i;sfx('horn');toast('You discovered '+p.n+'!')}})};
+const toGoal=dt=>{if(mouse.walk){goal.x=(mouse.x-innerWidth/2)/Z+cam.x;goal.y=(mouse.y-innerHeight/2)/Z+cam.y}const x=goal.x-me.x,y=goal.y-me.y,d=hypot(x,y);if(d<12){if(!mouse.walk)goal=null;return[0,0]}if(!mouse.walk){if(d<goal.d-2){goal.d=d;goal.s=0}else if((goal.s+=dt)>.7){goal=null;return[0,0]}}return[x/d,y/d]}; // gives up when something is in the way
 const play=dt=>{wild(dt);magic();gather(dt);finds(dt);building(dt);petStep(dt);if(plan)bldCd-=dt;for(let i=0;i<6;i++)spellCd[i]=max(0,spellCd[i]-dt);glow=max(0,glow-dt);cool-=dt;swing=max(0,swing-dt);hurt=max(0,hurt-dt);
- if(me.dead>0){me.dead-=dt;if(me.dead<=0){Object.assign(me,{x:20,y:HOUSE.y+190,hp:maxHp(),food:max(me.food,55),dead:0});hurt=2;me.swim=false}return}
- let dx=stick.x,dy=stick.y;for(const k of keys){const m=MOVE[k];if(m){dx+=m[0];dy+=m[1]}}const l=hypot(dx,dy);if(l>1){dx/=l;dy/=l}
+ if(me.dead>0){me.dead-=dt;if(me.dead<=0){goal=null;Object.assign(me,{x:20,y:HOUSE.y+190,hp:maxHp(),food:max(me.food,55),dead:0});hurt=2;me.swim=false}return}
+ let dx=stick.x,dy=stick.y;for(const k of keys){const m=MOVE[k];if(m){dx+=m[0];dy+=m[1]}}if(dx||dy)goal=null;else if(goal)[dx,dy]=toGoal(dt);const l=hypot(dx,dy);if(l>1){dx/=l;dy/=l}
  ladder(dx,dy);
  const run=(keys.has('ShiftLeft')||keys.has('ShiftRight')||runBtn)&&me.food>0&&l>.1;
  if(me.house===2){if(l>.3)bed()}else if(me.house){const s=run?170:125;me.x+=dx*s*dt;me.y+=dy*s*dt;indoors();me.step=(me.step||0)+(l>.1?s*dt:0)}
@@ -1055,7 +1058,7 @@ const draw=dt=>{
  if(started&&petP&&vis(petP.x,petP.y,130))drawPet(petP,me.pet,me.petg);for(const m of mates.values())if(m.pet&&vis(m.pet.x,m.pet.y,130)){drawPet(m.pet,m.pet.k,m.pet.g)}
 
  drawRocks(vis);drawDeep(hw,hh);
- for(const l of late)label(...l);drawShots();for(const z of zaps)z.t-=dt;while(zaps.length&&zaps[0].t<0)zaps.shift();
+ for(const l of late)label(...l);drawShots();for(let i=rings.length;i--;){const q=rings[i];if((q.t+=dt)>.45){rings.splice(i,1);continue}g.globalAlpha=1-q.t/.45;g.strokeStyle='#ffe9a8';g.lineWidth=3;g.beginPath();g.ellipse(q.x,q.y,8+q.t*34,6+q.t*25,0,0,TAU);g.stroke();g.globalAlpha=1}for(const z of zaps)z.t-=dt;while(zaps.length&&zaps[0].t<0)zaps.shift();
  for(const p of puffs){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.93;p.vy*=.93;g.globalAlpha=.8;disc(p.x,p.y,max(0,p.r*.7*(1-p.t/.6)),p.c);g.globalAlpha=1}puffs=puffs.filter(p=>p.t<.6);
  if(fly){fly.t+=dt;const q=fly.t/6.5;if(q>=1)fly=null;else if(q>0){const d=(q-.5)*2600,x=fly.x+cos(fly.a)*d,y=fly.y+sin(fly.a)*d;g.globalAlpha=.32;g.save();g.translate(x+150,y+190);g.rotate(fly.a);g.scale(1.25,1.25);g.drawImage(softShade,-150,-45,260,90);g.drawImage(softShade,-50,-140,90,280);g.restore();g.globalAlpha=1;g.save();g.translate(x,y);g.rotate(fly.a+sin(time)*.05);g.scale(1.55,1.55);ART.g(0,{st:1,g:fly.k});g.restore()}}
  // night
@@ -1113,7 +1116,7 @@ const PAGES={
  talk(){const v=villNear();if(!v)return{t:'',p:'',l:[]};const i=VILL.indexOf(v),got=me.maps&1<<i;return{t:v.n,p:got?'“Thank you! Bring me more and I’ll find you a key.”':'“Hello! Share with me and I’ll give you a map to '+v.what+'.”',l:[{b:got?'Swap for a key':'Swap for a map',w:got?'Opens one treasure chest':'Shows '+v.what,em:costs(v.need),dis:!pays(v.need),fn(){pay(v.need);sfx('rustle');if(got){me.key++;toast(v.n+' gave you a key!')}else{me.maps|=1<<i;reveal(...v.at);toast(v.n+' gave you a map to '+v.what+'!');panGo('');mapGo(true)}}}]}}};
 const drawPan=()=>{const P=PAGES[panOn]();const key=panOn+P.t+P.p+P.l.map(o=>o.b+o.em+!!o.dis).join();if(key===panKey)return;panKey=key;$('pant').textContent=P.t;$('panp').textContent=P.p;
  $('panlist').replaceChildren(...P.l.map(o=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<span><b>${o.b}</b>${o.w}</span><em>${o.em}</em>`;b.disabled=!!o.dis;b.onclick=()=>{o.fn();if(panOn)drawPan()};return b}))};
-const panGo=k=>{if(k&&me.dead>0)return;panOn=k;$('pan').hidden=!k;if(k){panKey='';keys.clear();mouse.down=false;drawPan()}};
+const panGo=k=>{if(k&&me.dead>0)return;panOn=k;$('pan').hidden=!k;if(k){panKey='';keys.clear();mouse.down=mouse.walk=false;goal=null;drawPan()}};
 $('panx').onclick=()=>panGo('');$('pan').onclick=e=>{if(e.target===$('pan'))panGo('')};$('buildb').onclick=()=>{$('buildb').blur();plan?planGo(null):panGo('build')};$('petb').onclick=()=>{$('petb').blur();panGo('pet')};
 
 // ---------- upgrades ----------
