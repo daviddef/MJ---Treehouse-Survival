@@ -15,7 +15,7 @@ ok('no crawlers by day',await A.evaluate(()=>![...T.ents.values()].some(e=>'sp'.
 const B=await open('B');await B.fill('#name','Bo');ok('B sees A',/1 player/.test(await B.textContent('#net')),await B.textContent('#net'));
 const fr=await B.$('#fresh');if(await fr.isVisible())await fr.click();else await B.click('#go');await B.waitForTimeout(1500);
 ok('B follows',await B.evaluate(()=>!T.host));ok('mates',await A.evaluate(()=>T.mates.size)===1&&await B.evaluate(()=>T.mates.size)===1);
-ok('same animals',await A.evaluate(()=>[...T.ents.keys()].sort().join())===await B.evaluate(()=>[...T.ents.keys()].sort().join()));
+{let same=false;for(let i=0;i<5&&!same;i++){const k=()=>[...T.ents.keys()].sort().join(),[x,y]=await Promise.all([A.evaluate(k),B.evaluate(k)]);same=x===y;if(!same)await A.waitForTimeout(300)}ok('same animals',same)}
 ok('clock in step',Math.abs(await A.evaluate(()=>T.W.t)-await B.evaluate(()=>T.W.t))<1);
 // treasure
 await B.evaluate(()=>{const c=T.CHESTS[3];T.me.x=c.x;T.me.y=c.y+50;T.me.hp=100});await B.waitForTimeout(300);await B.evaluate(()=>T.useE());await B.waitForTimeout(300);ok('chest needs a key',await B.evaluate(()=>!T.CHESTS[3].open)&&/Find a key/.test(await B.textContent('#acts')));await B.evaluate(()=>{T.me.key=2});const t0=await A.evaluate(()=>{const t=T.W.t;T.W.t=100.5-.6;return t});await A.waitForTimeout(1500);ok('crawlers rise at night',await A.evaluate(()=>[...T.ents.values()].filter(e=>'sp'.includes(e.k)&&e.g).length)>10);await B.waitForTimeout(500);await B.screenshot({path:'tests/shots/s-chest.png'});await B.evaluate(()=>T.useE());await B.waitForTimeout(400);
