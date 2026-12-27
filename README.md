@@ -10,6 +10,7 @@ A 2D bird's-eye survival game for one or more players. You start in a forest wit
 - Find magic stones that teach spells (`RUNES`). Each time the wizard is beaten, a tougher one takes over the mountain (`WZ`)
 - Fight armed trolls near the bridges, and spiders and slimes at night
 - Take the sleeping dragons' treasure, and spend your gold at the shop
+- Realistic sounds made in the browser, with no sound files (`SFX`): birds by day, crickets and owls at night, footsteps, swords, spells and creatures. Press V to turn them off
 - Climb the mountain and beat the evil wizard to win fire, lightning and magic potato spells
 
 ## Play
