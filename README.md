@@ -1,1 +1,36 @@
-# MJ---Treehouse-Survival
+# Treehouse survival
+
+A 2D bird's-eye survival game for one or more players. You start in a forest with a sword and a tree house.
+
+- Hunt animals for meat, chop trees, and earn better swords by collecting materials
+- Pick berries, break big rocks, and use wood, rocks and food to upgrade the tree house (up to a castle with fire towers) and your health
+- Build fences, walls, campfires, lamps, berry patches, fire towers and a boat (`BUILD`)
+- Explore: the map starts dark, villagers swap maps and keys for food, wood or rocks (`VILL`), and treasure chests need a key
+- Hatch a dragon egg or tame a dragon with cooked meat; it fights with you, guards the house or catches food
+- Find magic stones that teach spells (`RUNES`). Each time the wizard is beaten, a tougher one takes over the mountain (`WZ`)
+- Fight armed trolls near the bridges, and spiders and slimes at night
+- Take the sleeping dragons' treasure, and spend your gold at the shop
+- Climb the mountain and beat the evil wizard to win fire, lightning and magic potato spells
+
+## Play
+
+The whole game is `index.html`. Run `npm start` and open the address it prints, or host the folder on GitHub Pages.
+
+**Playing together:** press *Invite friends* and send the link. Everyone with the same link is in the same forest.
+Players' browsers connect directly to each other using [PeerJS](https://peerjs.com) and its free public server, so no account or server of your own is needed. A direct connection lets the players' browsers see each other's internet address, so share the link only with people you know.
+
+**Playing with anyone online:** press *Play with anyone online* to join the open forest, which holds up to eight players before a new one starts. There is no chat. Everyone gets a made-up animal name, typed names are never sent, and traffic goes through PeerJS's public relay so players can't see each other's internet address.
+
+Progress is saved in each player's own browser.
+
+## Change the game
+
+The owner's fire sword beats any creature in one hit. It is unlocked by a secret code, typed as the player name on the start screen or opened once as `#sword=code`, and that browser then remembers it. Only a SHA-256 fingerprint of the code (`OWNER` in `index.html`) is in this repository, so never commit the code itself. To change the code, replace the fingerprint with the SHA-256 of `treehouse:` followed by 14 lowercase letters and digits.
+
+Most numbers are near the top of the script in `index.html`, under "rules you can tune": monster health, sword damage, day length and so on. Upgrade costs are in `HOUSES` and `HEARTS`. Shop prices are in `GOODS`, and the wizard's spells are in `SPELLS`.
+
+## Test
+
+`npm install`, `npx playwright install chromium`, then `npm test`. Each line prints PASS or FAIL.
+
+`peerjs.min.js` is PeerJS 1.5.5 (MIT, see `peerjs.LICENSE.txt`).
