@@ -8,6 +8,7 @@ A 2D bird's-eye survival game for one or more players. You start in a forest wit
 - Explore: the map starts dark, villagers swap maps and keys for food, wood or rocks (`VILL`), and treasure chests need a key
 - Travel a realm with snow, desert, jungle and ash lands (`BIO`), two volcanoes that throw rocks (`VOLC`), four dark caves (`CAVES`) and two lost cities (`CITIES`), each with its own monsters
 - Find four relics, each with its own power (`RELICS`)
+- A mother dragon lands near the tree house every night and lays two eggs; six kinds of dragon hatch from them, each with its own gift
 - An egg map leads you to a dragon egg; put it down with one button to hatch it, or tame a dragon with cooked meat; it fights with you, guards the house or catches food
 - Find magic stones that teach spells (`RUNES`). Each time the wizard is beaten, a tougher one takes over the mountain (`WZ`)
 - Fight armed trolls near the bridges, and spiders and slimes at night
