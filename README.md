@@ -18,6 +18,10 @@ A 2D bird's-eye survival game for one or more players. You start in a forest wit
 - One adventure a day, picked by the calendar so everyone gets the same one (`QUESTS`). Missing a day loses nothing
 - A collection with a picture of every creature, dragon, relic, spell and place (`SHELF`). Silhouettes give a hint, and a full page pays gold
 - Six ranks from Explorer to Dragon Rider, each with its own cloak (`RANKS`, `trim`). Friends see your rank above your name
+- Four giants wait in the far lands: an ice wyrm, a sand colossus, a jungle hydra and a lava titan (`GIANTS`, `zones`, `giant`). Each fight has three stages and its own trick, and beating one gives you 10 more health for good. `ONEBLOW` sets whether the owner's fire sword ends a giant at once or takes one hit for each stage
+- Weather that changes how you play (`skyOf`): snowstorms, sandstorms, rain that puts out campfires, and lightning you can see coming
+- Surprises: a fallen star, a ghost ship and a travelling merchant (`wonders`)
+- Six swords with powers of their own (`BLADES`, `bladePower`). Make the flame sword from two pieces of wood with T or its button. Each giant leaves a sword, and a fallen star gives the last one. Swap them under More. They hit a fifth harder than your everyday sword, so they get stronger along with it
 - Fight armed trolls near the bridges, and spiders and slimes at night
 - Take the sleeping dragons' treasure, and spend your gold at the shop
 - Real recorded sounds for swords, chopping, footsteps, weather, animals and monsters, packed inside the page (see `SOUNDS.md`). Press V to turn them off
