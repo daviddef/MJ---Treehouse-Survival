@@ -11,7 +11,7 @@ A 2D bird's-eye survival game for one or more players. You start in a forest wit
 - A mother dragon lands near the tree house every night and lays two eggs; six kinds of dragon hatch from them, each with its own gift
 - An egg map leads you to a dragon egg; put it down with one button to hatch it, or tame a dragon with cooked meat; it fights with you, guards the house or catches food, and curls up on the rug when you go to bed
 - Ride a dragon once it is 60% grown (press C, `rideGo`): fly over everything, breathe on monsters with a different power for each of the six kinds (`dragonBreath`), and race through golden rings (`RACES`). It gets tired, and a storm guards the wizard's mountain
-- Dragons you already have wait in the den (`own`), and the Dragon menu swaps between them
+- Carry as many eggs as you find and hatch them all, even two of a kind (`takeEgg`, `own`). Dragons that aren't with you sleep behind the tree house, and the Dragon menu swaps between them
 - Every fifth night a blood moon brings four waves of monsters to the camp (`siege`, `raid`). They break fences, walls and towers, never the tree house. Mend with E, build strong walls, spike traps and catapults, or ring an alarm bell to start it early. Beating it leaves a chest by the fire that gets better each time
 - Find magic stones that teach spells (`RUNES`). Each time the wizard is beaten, a tougher one takes over the mountain (`WZ`)
 - Press J for the journal. Eight chapters told by the villagers say who the wizard is and what the mother dragon fears (`STORY`)
