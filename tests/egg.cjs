@@ -1,0 +1,24 @@
+// The egg button on a phone: find an egg, tap to put it down, watch it hatch into your own pet
+const {chromium,devices}=require('playwright');const fs=require('fs');
+const html=fs.readFileSync(__dirname+'/../index.html','utf8').replace('/*TEST*/','window.T={get me(){return me},ents,EGGS,trees,riverX,keep,get mapOn(){return mapOn},get petP(){return petP},HOUSE};');
+(async()=>{let bad=0;const ok=(n,v,x='')=>{if(!v)bad++;console.log(v?'PASS':'FAIL',n,x)},errs=[];const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 13']});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));
+const start=async()=>{await p.goto('http://game.test/');await p.tap('#go')};await p.route('**/*',r=>r.request().url()==='http://game.test/'?r.fulfill({contentType:'text/html',body:html}):r.abort());
+const w=t=>p.waitForTimeout(t),E=(f,a)=>p.evaluate(f,a),safe=()=>E(()=>setInterval(()=>{T.me.hp=100;T.me.food=90;T.me.dead=0;for(const e of T.ents.values())if(!e.g)T.ents.delete(e.id)},30));
+await start();await safe();const hatch=p.locator('#acts button',{hasText:/hatch/i});
+ok('no egg button without an egg',!await hatch.isVisible());
+await p.tap('#mapb');await w(200);await p.tap('#mapg');await w(400);ok('the egg map leads to the nearest egg',await E(()=>{const n=T.EGGS.map((e,i)=>[e.back>0?1e9:Math.hypot(e.x-T.me.x,e.y-T.me.y),i+1]).sort((a,b)=>a[0]-b[0])[0][1];return T.mapOn&&T.me.trail===n})&&/away/.test(await p.textContent('#mapg')));await w(1200);await p.screenshot({path:'tests/shots/s-egg-map.png'});
+const fits=await E(()=>{const r=document.getElementById('mapx').getBoundingClientRect();return r.bottom<=innerHeight&&r.top>0});ok('the whole map fits on a phone',fits);await p.tap('#mapx');await w(3500);await p.screenshot({path:'tests/shots/s-egg-arrow.png'});
+const tr=await E(()=>T.me.trail);await E(()=>{T.me.x=T.EGGS[0].x+20;T.me.y=T.EGGS[0].y});await w(500);ok('the trail ends once you have an egg',tr>0&&await E(()=>T.me.trail===0));ok('the button appears when you find an egg',await E(()=>T.me.egg)===1&&await hatch.isVisible(),await hatch.textContent());
+const box=await hatch.boundingBox(),side=await p.locator('#side').boundingBox();ok('it does not cover the other buttons',box.x>=side.x+side.width);ok('it is big enough to tap and on the screen',box.height>=36&&box.x>=0&&box.x+box.width<=390&&box.y+box.height<=p.viewportSize().height,JSON.stringify(box));await w(900);await p.screenshot({path:'tests/shots/s-egg-button.png'});
+await E(()=>{T.me.x=T.riverX(200);T.me.y=200});await w(300);await hatch.tap();ok('not in the water',await E(()=>T.me.egg===1&&!T.me.nest));
+await E(()=>{T.me.x=20;T.me.y=330});await w(600);await hatch.tap();await w(200);ok('one tap puts the egg down',await E(()=>T.me.egg===0&&T.me.nest===1&&Math.hypot(T.me.nx-T.me.x,T.me.ny-T.me.y)<45));ok('the button goes away',!await hatch.isVisible());
+await w(3000);const wm=await E(()=>T.me.warm);await p.screenshot({path:'tests/shots/s-egg-down.png'});
+await E(()=>T.keep());await start();await safe();ok('the egg is still there after reopening the game',await E(()=>T.me.nest===1&&T.me.warm>0),wm.toFixed(1));
+const t0=Date.now();await p.waitForFunction(()=>T.me.pet===1,null,{timeout:15000}).catch(()=>{});await w(300);ok('it hatches by itself into your pet',await E(()=>T.me.pet===1&&!T.me.nest&&!!T.petP),((Date.now()-t0)/1000).toFixed(1)+'s');await w(700);await p.screenshot({path:'tests/shots/s-egg-pet.png'});
+await E(()=>{T.me.petg=80;T.me.x=T.EGGS[1].x+20;T.me.y=T.EGGS[1].y});await w(500);const k=await E(()=>T.me.egg);await E(()=>{T.me.x=20;T.me.y=330});await w(500);
+await hatch.tap();await w(200);ok('a second egg asks before replacing your dragon',await E(()=>T.me.nest===0&&T.me.pet===1&&T.me.petg>=80)&&/replace/.test(await p.textContent('body')),''+k);
+await E(()=>{T.me.x=150;T.me.y=220});await w(1200);ok('a fire does not hatch it behind your back',await E(()=>T.me.warm===0&&T.me.petg>=80));
+await hatch.tap();await w(200);await E(()=>T.me.warm=19.5);await w(700);ok('tapping again swaps it',await E(()=>T.me.pet)===k&&await E(()=>T.me.petg<20));
+await E(()=>T.me.egg=1);await w(300);await p.tap('#petb');await w(300);const put=p.locator('#pan button',{hasText:'Put the egg down'});ok('the Dragon menu offers it too',await put.isVisible());
+await p.tap('#panx');await E(()=>{T.me.spell=1;T.me.runes=7;T.me.pot=1});await w(400);const ov=await E(()=>{const L=[...document.querySelectorAll('#acts button,#side button,#pad button')].filter(b=>b.offsetParent&&!b.hidden).map(b=>[b.textContent,b.getBoundingClientRect()]),o=[];L.forEach(([n,a],i)=>L.slice(i+1).forEach(([m,b])=>{if(a.left<b.right-2&&b.left<a.right-2&&a.top<b.bottom-2&&b.top<a.bottom-2)o.push(n+'/'+m)}));return o});await p.screenshot({path:'tests/shots/s-egg-spells.png'});ok('no buttons cover each other, even with every spell',!ov.length,ov.join());
+ok('no page errors',!errs.length,errs.join('|'));await b.close();process.exit(bad?1:0)})();

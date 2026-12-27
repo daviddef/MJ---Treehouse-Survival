@@ -8,11 +8,12 @@ A 2D bird's-eye survival game for one or more players. You start in a forest wit
 - Explore: the map starts dark, villagers swap maps and keys for food, wood or rocks (`VILL`), and treasure chests need a key
 - Travel a realm with snow, desert, jungle and ash lands (`BIO`), two volcanoes that throw rocks (`VOLC`), four dark caves (`CAVES`) and two lost cities (`CITIES`), each with its own monsters
 - Find four relics, each with its own power (`RELICS`)
-- Hatch a dragon egg or tame a dragon with cooked meat; it fights with you, guards the house or catches food
+- A mother dragon lands near the tree house every night and lays two eggs; six kinds of dragon hatch from them, each with its own gift
+- An egg map leads you to a dragon egg; put it down with one button to hatch it, or tame a dragon with cooked meat; it fights with you, guards the house or catches food
 - Find magic stones that teach spells (`RUNES`). Each time the wizard is beaten, a tougher one takes over the mountain (`WZ`)
 - Fight armed trolls near the bridges, and spiders and slimes at night
 - Take the sleeping dragons' treasure, and spend your gold at the shop
-- Realistic sounds made in the browser, with no sound files (`SFX`): birds by day, crickets and owls at night, footsteps, swords, spells and creatures. Press V to turn them off
+- Real recorded sounds for swords, chopping, footsteps, weather, animals and monsters, packed inside the page (see `SOUNDS.md`). Press V to turn them off
 - Climb the mountain and beat the evil wizard to win fire, lightning and magic potato spells
 
 ## Play
