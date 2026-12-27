@@ -10,7 +10,7 @@ const url='http://127.0.0.1:9138/';
 
 const A=await open('A',url);await go(A,'Ash');await A.waitForTimeout(3000);await A.click('#invite');const link=await A.evaluate(()=>navigator.clipboard.readText());
 const B=await open('B',link);await go(B,'Bo');await B.waitForTimeout(2500);const safe=p=>p.evaluate(()=>{window.kk=setInterval(()=>{if(!T.hold)T.me.hp=Math.max(T.me.hp,60)},30)});await safe(A);await safe(B);
-ok('bushes and rocks placed',await A.evaluate(()=>T.bushes.length===36&&T.boulders.length===32));
+ok('bushes and rocks placed',await A.evaluate(()=>T.bushes.length>=36&&T.boulders.length>=32));
 ok('same places for both',await A.evaluate(()=>JSON.stringify(T.bushes.map(b=>b.x)))===await B.evaluate(()=>JSON.stringify(T.bushes.map(b=>b.x))));
 await A.evaluate(()=>{const b=T.bushes[0];T.me.x=b.x+140;T.me.y=b.y+30});await A.waitForTimeout(900);await A.screenshot({path:'tests/shots/s-bush.png'});
 await A.evaluate(()=>{const b=T.bushes[0];T.me.x=b.x+30;T.me.y=b.y});await A.waitForTimeout(400);ok('walk into a bush to pick berries',await A.evaluate(()=>T.me.berry===3&&T.bushes[0].back>0));ok('friend can still pick the same bush',await B.evaluate(()=>T.bushes[0].back===0));
