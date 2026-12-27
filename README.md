@@ -9,12 +9,18 @@ A 2D bird's-eye survival game for one or more players. You start in a forest wit
 - Travel a realm with snow, desert, jungle and ash lands (`BIO`), two volcanoes that throw rocks (`VOLC`), four dark caves (`CAVES`) and two lost cities (`CITIES`), each with its own monsters
 - Find four relics, each with its own power (`RELICS`)
 - A mother dragon lands near the tree house every night and lays two eggs; six kinds of dragon hatch from them, each with its own gift
-- An egg map leads you to a dragon egg; put it down with one button to hatch it, or tame a dragon with cooked meat; it fights with you, guards the house or catches food
+- An egg map leads you to a dragon egg; put it down with one button to hatch it, or tame a dragon with cooked meat; it fights with you, guards the house or catches food, and curls up on the rug when you go to bed
 - Find magic stones that teach spells (`RUNES`). Each time the wizard is beaten, a tougher one takes over the mountain (`WZ`)
 - Fight armed trolls near the bridges, and spiders and slimes at night
 - Take the sleeping dragons' treasure, and spend your gold at the shop
 - Real recorded sounds for swords, chopping, footsteps, weather, animals and monsters, packed inside the page (see `SOUNDS.md`). Press V to turn them off
 - Climb the mountain and beat the evil wizard to win fire, lightning and magic potato spells
+
+- Swing three times in a row and the third swing is a spin that hits everything around you (`swingIt`). Press Q to roll: nothing can hurt you while you roll (`dodge`)
+- Every monster warns you before it hits, with a red patch on the ground where the blow will land (`BITE`, `WIND`)
+- New players learn one thing at a time in the first five minutes (`LESSON`)
+- Music that is made up as you play, from the time of day and the danger near you (`playBeat`). Turn it off under More
+- Works with a game controller (`padRead`)
 
 ## Play
 
@@ -25,7 +31,7 @@ Players' browsers connect directly to each other using [PeerJS](https://peerjs.c
 
 **Playing with anyone online:** press *Play with anyone online* to join the open forest, which holds up to eight players before a new one starts. There is no chat. Everyone gets a made-up animal name, typed names are never sent, and traffic goes through PeerJS's public relay so players can't see each other's internet address.
 
-Progress is saved in each player's own browser.
+Progress is saved in each player's own browser. To carry on somewhere else, open More, then Save code, and paste the code there. The code holds the game and the player's name, and never the owner's secret code.
 
 ## Change the game
 
