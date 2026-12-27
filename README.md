@@ -14,6 +14,10 @@ A 2D bird's-eye survival game for one or more players. You start in a forest wit
 - Dragons you already have wait in the den (`own`), and the Dragon menu swaps between them
 - Every fifth night a blood moon brings four waves of monsters to the camp (`siege`, `raid`). They break fences, walls and towers, never the tree house. Mend with E, build strong walls, spike traps and catapults, or ring an alarm bell to start it early. Beating it leaves a chest by the fire that gets better each time
 - Find magic stones that teach spells (`RUNES`). Each time the wizard is beaten, a tougher one takes over the mountain (`WZ`)
+- Press J for the journal. Eight chapters told by the villagers say who the wizard is and what the mother dragon fears (`STORY`)
+- One adventure a day, picked by the calendar so everyone gets the same one (`QUESTS`). Missing a day loses nothing
+- A collection with a picture of every creature, dragon, relic, spell and place (`SHELF`). Silhouettes give a hint, and a full page pays gold
+- Six ranks from Explorer to Dragon Rider, each with its own cloak (`RANKS`, `trim`). Friends see your rank above your name
 - Fight armed trolls near the bridges, and spiders and slimes at night
 - Take the sleeping dragons' treasure, and spend your gold at the shop
 - Real recorded sounds for swords, chopping, footsteps, weather, animals and monsters, packed inside the page (see `SOUNDS.md`). Press V to turn them off
