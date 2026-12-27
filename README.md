@@ -16,6 +16,12 @@ A 2D bird's-eye survival game for one or more players. You start in a forest wit
 - Real recorded sounds for swords, chopping, footsteps, weather, animals and monsters, packed inside the page (see `SOUNDS.md`). Press V to turn them off
 - Climb the mountain and beat the evil wizard to win fire, lightning and magic potato spells
 
+- Swing three times in a row and the third swing is a spin that hits everything around you (`swingIt`). Press Q to roll: nothing can hurt you while you roll (`dodge`)
+- Every monster warns you before it hits, with a red patch on the ground where the blow will land (`BITE`, `WIND`)
+- New players learn one thing at a time in the first five minutes (`LESSON`)
+- Music that is made up as you play, from the time of day and the danger near you (`playBeat`). Turn it off under More
+- Works with a game controller (`padRead`)
+
 ## Play
 
 The whole game is `index.html`. Run `npm start` and open the address it prints, or host the folder on GitHub Pages.
@@ -25,7 +31,7 @@ Players' browsers connect directly to each other using [PeerJS](https://peerjs.c
 
 **Playing with anyone online:** press *Play with anyone online* to join the open forest, which holds up to eight players before a new one starts. There is no chat. Everyone gets a made-up animal name, typed names are never sent, and traffic goes through PeerJS's public relay so players can't see each other's internet address.
 
-Progress is saved in each player's own browser.
+Progress is saved in each player's own browser. To carry on somewhere else, open More, then Save code, and paste the code there. The code holds the game and the player's name, and never the owner's secret code.
 
 ## Change the game
 
