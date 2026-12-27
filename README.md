@@ -6,10 +6,13 @@ A 2D bird's-eye survival game for one or more players. You start in a forest wit
 - Pick berries, break big rocks, and use wood, rocks and food to upgrade the tree house (up to a castle with fire towers) and your health
 - Build fences, walls, campfires, lamps, berry patches, fire towers and a boat (`BUILD`)
 - Explore: the map starts dark, villagers swap maps and keys for food, wood or rocks (`VILL`), and treasure chests need a key
+- Travel a realm with snow, desert, jungle and ash lands (`BIO`), two volcanoes that throw rocks (`VOLC`), four dark caves (`CAVES`) and two lost cities (`CITIES`), each with its own monsters
+- Find four relics, each with its own power (`RELICS`)
 - Hatch a dragon egg or tame a dragon with cooked meat; it fights with you, guards the house or catches food
 - Find magic stones that teach spells (`RUNES`). Each time the wizard is beaten, a tougher one takes over the mountain (`WZ`)
 - Fight armed trolls near the bridges, and spiders and slimes at night
 - Take the sleeping dragons' treasure, and spend your gold at the shop
+- Realistic sounds made in the browser, with no sound files (`SFX`): birds by day, crickets and owls at night, footsteps, swords, spells and creatures. Press V to turn them off
 - Climb the mountain and beat the evil wizard to win fire, lightning and magic potato spells
 
 ## Play
