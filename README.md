@@ -3,6 +3,7 @@
 A 2D bird's-eye survival game for one or more players. You start in a forest with a sword and a tree house.
 
 - Hunt animals for meat, chop trees, and earn better swords by collecting materials
+- Pick berries, break big rocks, and use wood, rocks and food to upgrade the tree house (up to a castle with fire towers) and your health
 - Fight armed trolls near the bridges, and spiders and slimes at night
 - Take the sleeping dragons' treasure, and spend your gold at the shop
 - Climb the mountain and beat the evil wizard to win fire, lightning and magic potato spells
@@ -22,7 +23,7 @@ Progress is saved in each player's own browser.
 
 The owner's fire sword beats any creature in one hit. It is unlocked by a secret code, typed as the player name on the start screen or opened once as `#sword=code`, and that browser then remembers it. Only a SHA-256 fingerprint of the code (`OWNER` in `index.html`) is in this repository, so never commit the code itself. To change the code, replace the fingerprint with the SHA-256 of `treehouse:` followed by 14 lowercase letters and digits.
 
-Most numbers are near the top of the script in `index.html`, under "rules you can tune": monster health, sword damage, day length and so on. Shop prices are in `GOODS`, and the wizard's spells are in `SPELLS`.
+Most numbers are near the top of the script in `index.html`, under "rules you can tune": monster health, sword damage, day length and so on. Upgrade costs are in `HOUSES` and `HEARTS`. Shop prices are in `GOODS`, and the wizard's spells are in `SPELLS`.
 
 ## Test
 

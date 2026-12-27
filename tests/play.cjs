@@ -15,7 +15,8 @@ ok('no crawlers by day',await A.evaluate(()=>![...T.ents.values()].some(e=>'sp'.
 const B=await open('B');await B.fill('#name','Bo');ok('B sees A',/1 player/.test(await B.textContent('#net')),await B.textContent('#net'));
 const fr=await B.$('#fresh');if(await fr.isVisible())await fr.click();else await B.click('#go');await B.waitForTimeout(1500);
 ok('B follows',await B.evaluate(()=>!T.host));ok('mates',await A.evaluate(()=>T.mates.size)===1&&await B.evaluate(()=>T.mates.size)===1);
-ok('same animals',await A.evaluate(()=>[...T.ents.keys()].sort().join())===await B.evaluate(()=>[...T.ents.keys()].sort().join()));
+// an animal may appear between the two readings, so compare up to five times
+let same=false;for(let i=0;i<5&&!same;i++){const k=()=>[...T.ents.keys()].sort().join(),[x,y]=await Promise.all([A.evaluate(k),B.evaluate(k)]);same=x===y;if(!same)await A.waitForTimeout(300)}ok('same animals',same);
 ok('clock in step',Math.abs(await A.evaluate(()=>T.W.t)-await B.evaluate(()=>T.W.t))<1);
 const x0=await B.evaluate(()=>T.me.x);await B.keyboard.down('KeyD');await B.waitForTimeout(500);await B.keyboard.up('KeyD');await B.waitForTimeout(400);
 const bx=await B.evaluate(()=>T.me.x);ok('B walks, A sees it',bx>x0+40&&Math.abs(await A.evaluate(()=>[...T.mates.values()][0].x)-bx)<5,x0+' -> '+bx);

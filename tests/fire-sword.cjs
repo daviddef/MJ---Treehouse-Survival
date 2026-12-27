@@ -6,7 +6,7 @@ const ok=(n,v,x='')=>console.log(v?'PASS':'FAIL',n,x),errs=[];
 const b=await chromium.launch({args:['--disable-renderer-backgrounding','--disable-background-timer-throttling','--disable-backgrounding-occluded-windows','--disable-features=WebRtcHideLocalIpsWithMdns']});
 const open=async(n,u)=>{const c=await b.newContext({viewport:{width:900,height:600},permissions:['clipboard-read','clipboard-write']});await c.addInitScript(()=>{window.treehouseOwner='b29e7f06b56373fcf293e2e5893f17da86220f64b09a9750fa23451c9fdd90e2';window.treehouseBroker={host:'127.0.0.1',port:9127,path:'/',config:{iceServers:[]}}});await c.route('**/*',r=>r.request().url().includes('127.0.0.1')?r.continue():r.abort());const p=await c.newPage();p.on('pageerror',e=>errs.push(n+': '+e.message));await p.goto(u,{waitUntil:'domcontentloaded'});await p.waitForTimeout(1500);return p};
 const go=async(p,n)=>{await p.fill('#name',n);await p.click('#go')};
-url='http://127.0.0.1:9128/';
+const url='http://127.0.0.1:9128/';
 const code='testcode234567';
 const A=await open('A',url);await go(A,'Ash');await A.waitForTimeout(3000);await A.click('#invite');const link=await A.evaluate(()=>navigator.clipboard.readText());ok('nobody has it without the code',await A.evaluate(()=>T.me2===1));
 const B=await open('B',link);await B.fill('#name','wrongcode23456');await B.waitForTimeout(300);ok('wrong code does nothing',await B.evaluate(()=>T.me2===1));await B.fill('#name',code);await B.waitForTimeout(400);ok('right code unlocks and clears the name box',await B.evaluate(()=>T.me2===6)&&await B.inputValue('#name')==='');
