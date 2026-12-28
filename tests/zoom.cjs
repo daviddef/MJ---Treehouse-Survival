@@ -1,0 +1,35 @@
+// Zoom: only the forest zooms, by button, key, wheel or pinch. The page itself never does, so the buttons stay on screen
+const {chromium}=require('playwright');const fs=require('fs');
+const html=fs.readFileSync(__dirname+'/../index.html','utf8').replace('/*TEST*/','window.T={get me(){return me},ents,stick,zoomTo,get swingN(){return swingN},get Z(){return Z},get Z0(){return Z0},get to(){return lensTo},get run(){return runBtn}};');
+(async()=>{const ok=(n,v,x='')=>console.log(v?'PASS':'FAIL',n,x),errs=[];fs.mkdirSync('tests/shots',{recursive:true});const b=await chromium.launch();
+const open=async(o,doc=html)=>{const c=await b.newContext(o),p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));await p.route('**/*',r=>r.request().url()==='http://game.test/'?r.fulfill({contentType:'text/html',body:doc}):r.abort());await p.goto('http://game.test/');await(o.hasTouch?p.tap('#go'):p.click('#go'));await p.waitForTimeout(900);await p.evaluate(()=>setInterval(()=>{T.me.hp=100;T.me.dead=0;for(const e of T.ents.values())if(!e.g)T.ents.delete(e.id)},30));p.cdp=await c.newCDPSession(p);return p};
+const boxes=p=>p.evaluate(()=>[...document.querySelectorAll('#side button,#pad button,#bar button,#stats,#clock')].map(q=>{const r=q.getBoundingClientRect();return[r.x,r.y,r.width].map(Math.round).join()}).join('|'));
+// how many buttons are outside the part of the page you can see
+const lost=p=>p.evaluate(()=>{const v=visualViewport;return[...document.querySelectorAll('#side button,#pad button,#bar button,#stats,#clock')].filter(q=>{const r=q.getBoundingClientRect();return r.width&&(r.left<v.offsetLeft-2||r.top<v.offsetTop-2||r.right>v.offsetLeft+v.width+2||r.bottom>v.offsetTop+v.height+2)}).map(q=>q.id)});
+const overlap=p=>p.evaluate(()=>{const L=[...document.querySelectorAll('#acts button,#side button,#pad button,#stats .bar,#craft,#clock,#invite')].map(q=>[q.id||q.textContent,q.getBoundingClientRect()]).filter(([,r])=>r.width),o=[];L.forEach(([n,a],i)=>L.slice(i+1).forEach(([m,c])=>{if(a.left<c.right-2&&c.left<a.right-2&&a.top<c.bottom-2&&c.top<a.bottom-2)o.push(n+'/'+m)}));for(const[n,a]of L)if(a.left<0||a.top<0||a.right>innerWidth||a.bottom>innerHeight)o.push(n+' off');return o});
+const scale=p=>p.evaluate(()=>visualViewport.scale),k=p=>p.evaluate(()=>T.Z/T.Z0),to=p=>p.evaluate(()=>T.to),w=(p,t)=>p.waitForTimeout(t);
+const touch=(p,type,...q)=>p.cdp.send('Input.dispatchTouchEvent',{type,touchPoints:q.map(([x,y,id])=>({x,y,id}))});
+
+const desktop=async()=>{const d=await open({viewport:{width:1100,height:700}});const b0=await boxes(d);
+await d.mouse.move(600,300);await d.mouse.wheel(0,-300);await w(d,700);ok('the wheel zooms in',await k(d)>1.1);ok('the buttons do not move',await boxes(d)===b0);
+await d.keyboard.press('0');await w(d,700);ok('0 goes back to normal',await k(d)===1);await d.keyboard.press('-');await w(d,700);ok('- zooms out',await k(d)<.9);
+for(let i=0;i<9;i++)await d.click('#zoutb');await w(d,900);const lo=await k(d);await d.screenshot({path:'tests/shots/z-out.png'});for(let i=0;i<9;i++)await d.click('#zinb');await w(d,900);const hi=await k(d);await d.screenshot({path:'tests/shots/z-in.png'});ok('it stops at a sensible size both ways',Math.abs(lo-.7)<.02&&Math.abs(hi-1.7)<.02,lo+' '+hi);
+const at=await d.evaluate(()=>{T.me.house=0;T.me.x=20;T.me.y=330;return[T.me.x,T.me.y]});await w(d,1500);const z=await d.evaluate(()=>T.Z);await d.mouse.click(700,350,{button:'right'});await w(d,2000);ok('right click still walks to the right spot',Math.abs(await d.evaluate(()=>T.me.x)-at[0]-150/z)<25);
+await d.reload();await d.click('#go');await w(d,900);ok('your zoom is remembered',Math.abs(await to(d)-1.7)<.01);await d.close()};
+
+const hand=async(name,o)=>{const p=await open({viewport:o,hasTouch:true,isMobile:true,deviceScaleFactor:2}),s0=await boxes(p),n0=await p.evaluate(()=>T.swingN);
+ await p.evaluate(()=>Object.assign(T.me,{spell:1,runes:7,pot:2,egg:2,key:1,wood:3,berry:5,raw:2}));await w(p,300);const o2=await overlap(p);ok(name+': nothing overlaps',!o2.length,o2.join());await p.screenshot({path:`tests/shots/z-${name.replace(' ','-')}.png`});
+ const r=await p.evaluate(()=>{const r=document.querySelector('#bswing').getBoundingClientRect();return[r.x+50,r.y+50]});
+ const kept=await p.evaluate(()=>{window.L=[];for(const t of['touchstart','touchend'])document.addEventListener(t,e=>L.push(e.defaultPrevented));return 1});
+ for(let i=0;i<8;i++){await p.touchscreen.tap(...r);await w(p,70)}await w(p,300);ok(name+': fast swings swing',await p.evaluate(()=>T.swingN)>n0);ok(name+': and every swing tap is kept from the browser',await p.evaluate(()=>L.filter(x=>x).length>=8));ok(name+': the page did not zoom',await scale(p)===1);
+ const c=[110,o.height-(o.height>500?190:70)];await touch(p,'touchStart',[c[0]-30,c[1],1],[c[0]+30,c[1],2]);for(let i=1;i<=6;i++)await touch(p,'touchMove',[c[0]-30-i*5,c[1],1],[c[0]+30+i*5,c[1],2]);await touch(p,'touchEnd');await w(p,700);
+ ok(name+': a pinch zooms the forest',await k(p)>1.3,await k(p));ok(name+': not the page',await scale(p)===1&&!(await lost(p)).length);ok(name+': and does not walk',await p.evaluate(()=>T.stick.x===0&&T.stick.id===null));
+ // walking with one thumb while the other touches the forest
+ await p.evaluate(()=>T.zoomTo(1));await touch(p,'touchStart',[c[0]-60,c[1],1]);await touch(p,'touchMove',[c[0]-20,c[1],1]);await w(p,400);await touch(p,'touchStart',[c[0]-20,c[1],1],[c[0]+90,c[1],2]);await touch(p,'touchMove',[c[0]-20,c[1],1],[c[0]+130,c[1],2]);ok(name+': a second thumb while walking does not zoom',await to(p)===1&&await p.evaluate(()=>T.stick.x>.5));await touch(p,'touchEnd');
+ const br=await p.evaluate(()=>{const r=document.querySelector('#brun').getBoundingClientRect();return[r.x+20,r.y+20]});await p.touchscreen.tap(...br);await w(p,80);ok(name+': run is pressed once',await p.evaluate(()=>T.run)===true);
+ const sb=await p.evaluate(()=>{const r=document.querySelector('#zinb').getBoundingClientRect();return[r.x+20,r.y+20]});await p.touchscreen.tap(...sb);await w(p,60);await p.touchscreen.tap(...sb);await w(p,400);ok(name+': two quick taps on a button count twice',Math.abs(await to(p)-1.44)<.01,await to(p));
+ await p.close();
+ // a page zoom forced on it, as a phone might: take away the page's own limit, then zoom
+ const q=await open({viewport:o,hasTouch:true,isMobile:true,deviceScaleFactor:2},html.replace(',maximum-scale=1,user-scalable=no',''));await q.cdp.send('Emulation.setPageScaleFactor',{pageScaleFactor:2});await w(q,600);const f=await scale(q),l=await lost(q);ok(name+': even a forced page zoom keeps every button',f>1.5&&!l.length,f+' '+l.join());await q.screenshot({path:`tests/shots/z-forced-${name.replace(' ','-')}.png`});await q.close()};
+await Promise.all([desktop().then(()=>hand('small sideways phone',{width:667,height:375})),hand('phone',{width:390,height:780}).then(()=>hand('sideways phone',{width:740,height:360})).then(()=>hand('tablet',{width:1180,height:820}))]);
+ok('no page errors',!errs.length,errs.join());await b.close()})();
