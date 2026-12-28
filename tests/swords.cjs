@@ -15,10 +15,10 @@ await E(()=>{const real=T.sim;window.clean=()=>{for(const e of[...T.ents.values(
  window.hit=(spin=false)=>{T.ready(spin);T.me.a=0;T.swingIt()}});
 await E(()=>{T.W.t=8;T.me.x=0;T.me.y=430;T.me.jump=1});await w(300);
 const btn=()=>E(()=>[...document.querySelectorAll('#ctx button')].find(b=>!b.hidden&&/flame sword/.test(b.textContent))?.textContent||'');
-ok('no button without wood',await btn()==='');await E(()=>T.me.wood=1);await w(200);ok('one piece of wood is not enough',await btn()==='');
-await E(()=>T.me.wood=2);await w(200);ok('two pieces of wood bring up the button',/2 wood/.test(await btn()),await btn());await shot('button');
-await p.click('#ctx button:has-text("flame sword")',{timeout:3000});await w(200);ok('pressing it makes the flame sword',await E(()=>T.bl()===1&&T.me.wood===0&&T.inHand().n==='Flame sword'));ok('the button goes away',await btn()==='');
-await E(()=>{T.me.sws=0;T.me.sw=0;T.me.wood=2});await w(150);await p.keyboard.press('t');await w(150);ok('the T key makes it too',await E(()=>T.bl()===1&&T.me.wood===0));await shot('flame');
+ok('no button without wood',await btn()==='');await E(()=>{T.me.wood=3;T.me.shard=23});await w(200);ok('23 diamonds are not enough',await btn()==='');await E(()=>{T.me.wood=2;T.me.shard=24});await w(200);ok('two pieces of wood are not enough',await btn()==='');
+await E(()=>T.me.wood=3);await w(200);ok('24 diamonds and 3 wood bring up the button',/24 diamonds and 3 wood/.test(await btn()),await btn());await shot('button');
+await p.click('#ctx button:has-text("flame sword")',{timeout:3000});await w(200);ok('pressing it makes the flame sword',await E(()=>T.bl()===1&&T.me.wood===0&&T.me.shard===0&&T.inHand().n==='Flame sword'));ok('the button goes away',await btn()==='');
+await E(()=>{T.me.sws=0;T.me.sw=0;T.me.wood=3;T.me.shard=24});await w(150);await p.keyboard.press('t');await w(150);ok('the T key makes it too',await E(()=>T.bl()===1&&T.me.wood===0));await shot('flame');
 ok('the goal card names it',/^Flame sword\. Next, Forest sword/.test(await p.textContent('#craft')),await p.textContent('#craft'));
 ok('it is not a one-hit sword',await E(()=>{clean();const e=foe('d',60,0,500);hit();return T.ents.has(e.id)&&e.hp<500&&e.hp>450}));
 const burn=await E(()=>{clean();T.W.t=T.DAY+20;const e=foe('t');T.act('me2',[1e6,'h',e.id,20,0,0,1]);const a=e.hp;T.step(4);T.W.t=8;return[a,e.hp]});ok('the target burns for a while, then stops',burn[1]<burn[0]&&burn[0]-burn[1]<=13,burn.join());
@@ -50,7 +50,7 @@ await E(()=>{T.W.t=T.DAY+60;T.me.sw=0});await w(500);await shot('dark');await E(
 // saved
 await E(()=>{T.me.zoo=0;T.me.sws=5;T.me.sw=3;T.keep()});await p.reload();await w(700);await p.click('#go');await w(500);ok('your swords are still there next time',await E(()=>T.me.sws===5&&T.bl()===3));await p.context().close();
 // a phone
-for(const[n,v]of[['tall',{width:390,height:844}],['wide',{width:844,height:390}]]){const q=await open({viewport:v,hasTouch:true,isMobile:true});await q.touchscreen.tap(20,300);await q.evaluate(()=>{T.me.wood=2;T.me.egg=1;T.me.pot=1;T.me.cook=2;T.me.x=60;T.me.y=230;T.me.jump=1});await q.waitForTimeout(500);await q.screenshot({path:'tests/shots/w-phone-'+n+'.png'});
+for(const[n,v]of[['tall',{width:390,height:844}],['wide',{width:844,height:390}]]){const q=await open({viewport:v,hasTouch:true,isMobile:true});await q.touchscreen.tap(20,300);await q.evaluate(()=>{T.me.wood=3;T.me.shard=24;T.me.egg=1;T.me.pot=1;T.me.cook=2;T.me.x=60;T.me.y=230;T.me.jump=1});await q.waitForTimeout(500);await q.screenshot({path:'tests/shots/w-phone-'+n+'.png'});
  const bad=await q.evaluate(()=>{const L=[...document.querySelectorAll('#ctx button,#bar button,#touch button,#side button,.tb')].filter(b=>b.offsetParent&&!b.hidden).map(b=>[b.textContent.trim().slice(0,14)||b.id,b.getBoundingClientRect()]).filter(q=>q[1].width);const o=[];for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i][1],b=L[j][1];if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)o.push(L[i][0]+'/'+L[j][0])}for(const[t,r]of L)if(r.left<0||r.right>innerWidth||r.top<0||r.bottom>innerHeight)o.push(t+' off');return o});ok('no buttons overlap on a '+n+' phone',!bad.length,bad.join());
  await q.tap('#ctx button:has-text("flame sword")');await q.waitForTimeout(200);ok('a tap makes the sword ('+n+')',await q.evaluate(()=>T.bl()===1));await q.evaluate(()=>T.panGo('swords'));await q.waitForTimeout(200);await q.screenshot({path:'tests/shots/w-phone-page-'+n+'.png'});await q.context().close()}
 // with a friend
