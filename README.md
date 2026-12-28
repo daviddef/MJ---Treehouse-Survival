@@ -21,12 +21,13 @@ A 2D bird's-eye survival game for one or more players. You start in a forest wit
 - Four giants wait in the far lands: an ice wyrm, a sand colossus, a jungle hydra and a lava titan (`GIANTS`, `zones`, `giant`). Each fight has three stages and its own trick, and beating one gives you 10 more health for good. `ONEBLOW` sets whether the owner's fire sword ends a giant at once or takes one hit for each stage
 - Weather that changes how you play (`skyOf`): snowstorms, sandstorms, rain that puts out campfires, and lightning you can see coming
 - Surprises: a fallen star, a ghost ship and a travelling merchant (`wonders`)
-- Six swords with powers of their own (`BLADES`, `bladePower`). Make the flame sword from two pieces of wood with T or its button. Each giant leaves a sword, and a fallen star gives the last one. Swap them under More. They hit a fifth harder than your everyday sword, so they get stronger along with it
+- Six swords with powers of their own (`BLADES`, `bladePower`). Make the flame sword from 24 diamonds and 3 wood with T or its button. Each giant leaves a sword, and a fallen star gives the last one. Swap them under More. They hit a fifth harder than your everyday sword, so they get stronger along with it
 - Help a fallen friend up (`DOWN`, `upAgain`): with friends in the forest you have 15 seconds, and being helped means you lose nothing. Alone, it works as before
 - Point at things with Y, and wave, cheer or dance from the Friends page (L). Only a number and a place are sent, never words, so it is safe in the open forest (`SHOUTS`, `teamNews`)
 - Things to do together: three stone doors that need two people (`DOORS`), a daily treasure hunt where each player gets a different clue (`huntAt`, `clue`), and sky races that show who is ahead (`rival`)
 - Decorations to build: flower beds, banners, dragon statues and fountains. Nothing attacks them, and monsters walk straight through them, so they cannot be used as a wall
 - Press O for a photo without the buttons (`snapNow`)
+- Maps from a secret word (`layout`): a word becomes a number, and the number mirrors, bends and swaps the hand-made realm into a new one with its own woods. The same word always gives the same map. The link carries it (`&map=word`), and each map has its own save. The home forest never changes, and `tests/map-check.cjs` proves it
 - Fight armed trolls near the bridges, and spiders and slimes at night
 - Take the sleeping dragons' treasure, and spend your gold at the shop
 - Real recorded sounds for swords, chopping, footsteps, weather, animals and monsters, packed inside the page (see `SOUNDS.md`). Press V to turn them off
