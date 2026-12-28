@@ -172,7 +172,7 @@ const KIND={ // hp, speed, damage, radius, sight; animals drop meat, monsters dr
 const BOSS='iuhl',isBoss=k=>BOSS.includes(k),dozing=e=>(e.k==='g'||isBoss(e.k))&&!e.st,hidden=e=>e.st===4||e.k==='i'&&e.st===2;
 const ITEMS=['raw','wood','shard','gold','scale','key'];
 // swords with a power of their own. They hit as hard as your everyday sword and a fifth more, so they grow along with it.
-// The flame sword is made with a button; each giant leaves one behind (`k`), and the last comes from a fallen star
+// You make the flame and lightning swords with a button; each giant leaves one behind (`k`)
 const BLADES=[{n:'Flame sword',c:'#ff9a3a',w:'Sets monsters on fire and lights up the dark',need:{shard:24,wood:3}},
  {n:'Ice sword',c:'#9fe4ff',w:'Freezes monsters where they stand',k:'i',how:'Beat the ice wyrm in the snow'},
  {n:'Stone sword',c:'#e2b878',w:'Its spin reaches much further and throws monsters back',k:'u',how:'Beat the sand colossus in the desert'},
