@@ -38,7 +38,7 @@ A 2D bird's-eye survival game for one or more players. You start in a forest wit
 - New players learn one thing at a time in the first five minutes (`LESSON`)
 - Music that is made up as you play, from the time of day and the danger near you (`playBeat`). Turn it off under More
 - Works with a game controller (`padRead`)
-- On phones the side buttons live behind one Menu button, a tap on the little map opens the big one, and the goal card folds down to its title until you tap it (`phoneHud`, `menuGo`)
+- On phones the side buttons live behind one Menu button that opens and closes them, climbing and upgrades are icons (`ICON`), a tap on the little map opens the big one, and the goal card folds down to its title until you tap it (`phoneHud`, `menuGo`)
 - Zoom with the two magnifier buttons, + and -, the mouse wheel or a two-finger pinch (`zoomTo`, `NEAR`). Only the forest zooms. The page itself is kept from zooming, and if a phone zooms it anyway the page is shrunk back so every button stays on screen (`refit`)
 
 ## Play
