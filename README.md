@@ -6,6 +6,7 @@ A 2D bird's-eye survival game for one or more players. You start in a forest wit
 - Pick berries, break big rocks, and use wood, rocks and food to upgrade the tree house (up to a castle with fire towers) and your health
 - Build fences, walls, campfires, lamps, berry patches, fire towers and a boat (`BUILD`)
 - Explore: the map starts dark, villagers swap maps and keys for food, wood or rocks (`VILL`), and treasure chests need a key
+- Swim or sail under the bridges while others walk on top (`below`, `me.under`). Trolls come for you only if they saw you go there (`spies`); otherwise you are hidden. You can't swing or cast under there
 - Travel a realm with snow, desert, jungle and ash lands (`BIO`), two volcanoes that throw rocks (`VOLC`), four dark caves (`CAVES`) and two lost cities (`CITIES`), each with its own monsters
 - Find four relics, each with its own power (`RELICS`)
 - A mother dragon lands near the tree house every night and lays two eggs; six kinds of dragon hatch from them, each with its own gift
