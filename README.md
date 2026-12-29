@@ -12,7 +12,9 @@ A 2D bird's-eye survival game for one or more players. You start in a forest wit
 - A mother dragon lands near the tree house every night and lays two eggs; six kinds of dragon hatch from them, each with its own gift
 - An egg map leads you to a dragon egg; put it down with one button to hatch it, or tame a dragon with cooked meat; it fights with you, guards the house or catches food, and curls up on the rug when you go to bed
 - Ride a dragon once it is 60% grown (press C, `rideGo`): fly over everything, breathe on monsters with a different power for each of the six kinds (`dragonBreath`), and race through golden rings (`RACES`). It gets tired, and a storm guards the wizard's mountain
-- Carry as many eggs as you find and hatch them all, even two of a kind (`takeEgg`, `own`). Dragons that aren't with you sleep behind the tree house, and the Dragon menu swaps between them
+- Carry as many eggs as you find and hatch them all, even two of a kind (`takeEgg`, `own`). Dragons that aren't with you sleep behind the tree house
+- The dragon wheel in the Dragon menu (`wheel`): swipe it or press Spin, and the dragon that stops under the pointer is the one at your side. Ride it from there too. If the one at your side is too small, *Ride dragon* picks your biggest one that can carry you (`mount`)
+- Sky fights: while you fly, enemy dragon riders come after you (`skyWatch`, `skyFight`, kind `j`). A red cone shows where their breath will go. Fly out of it and breathe back to win gold and diamonds. They leave you alone on the ground
 - Dragon call: a switch in the Dragon menu (or K) that brings every dragon you own to follow and protect you (`callAll`, `fleet`). Each extra dragon adds a little less strength than the one before. Friends get two letters per dragon (`flockWord`) and work out the flying themselves
 - Every fifth night a blood moon brings four waves of monsters to the camp (`siege`, `raid`). They break fences, walls and towers, never the tree house. Mend with E, build strong walls, spike traps and catapults, or ring an alarm bell to start it early. Beating it leaves a chest by the fire that gets better each time
 - Find magic stones that teach spells (`RUNES`). Each time the wizard is beaten, a tougher one takes over the mountain (`WZ`)
@@ -40,6 +42,7 @@ A 2D bird's-eye survival game for one or more players. You start in a forest wit
 - New players learn one thing at a time in the first five minutes (`LESSON`)
 - Music that is made up as you play, from the time of day and the danger near you (`playBeat`). Turn it off under More
 - Works with a game controller (`padRead`)
+- One small message at a time (`toast`), clear of the player and the buttons. The newest wins, two can wait, and old news is dropped
 - On phones the side buttons live behind one Menu button that opens and closes them, climbing and upgrades are icons (`ICON`), a tap on the little map opens the big one, and the goal card folds down to its title until you tap it (`phoneHud`, `menuGo`)
 - About and How to play, on the start screen and under More (`tour`). Eight short scenes tell the story and thirteen show how to play, all played live by the game itself, with a last page that numbers every button. The scenes run in a world of their own: `flip` swaps the real one out for a single frame and back again, so a scene can never touch a saved game. A new top-level `let` that a scene could change must be added to the list in `tour`
 - Zoom with the two magnifier buttons, + and -, the mouse wheel or a two-finger pinch (`zoomTo`, `NEAR`). Only the forest zooms. The page itself is kept from zooming, and if a phone zooms it anyway the page is shrunk back so every button stays on screen (`refit`)
