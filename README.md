@@ -22,7 +22,7 @@ A 2D bird's-eye survival game for one or more players. You start in a forest wit
 - One adventure a day, picked by the calendar so everyone gets the same one (`QUESTS`). Missing a day loses nothing
 - A collection with a picture of every creature, dragon, relic, spell and place (`SHELF`). Silhouettes give a hint, and a full page pays gold
 - Six ranks from Explorer to Dragon Rider, each with its own cloak (`RANKS`, `trim`). Friends see your rank above your name
-- Four giants wait in the far lands: an ice wyrm, a sand colossus, a jungle hydra and a lava titan (`GIANTS`, `zones`, `giant`). Each fight has three stages and its own trick, and beating one gives you 10 more health for good. `ONEBLOW` sets whether the owner's fire sword ends a giant at once or takes one hit for each stage
+- Four giants wait in the far lands: an ice wyrm, a sand colossus, a jungle hydra and a lava titan (`GIANTS`, `zones`, `giant`). Each fight has three stages and its own trick, and beating one gives you 10 more health for good.
 - Weather that changes how you play (`skyOf`): snowstorms, sandstorms, rain that puts out campfires, and lightning you can see coming
 - Surprises: a fallen star, a ghost ship and a travelling merchant (`wonders`)
 - Six swords with powers of their own (`BLADES`, `bladePower`). Make the flame sword from 24 diamonds and 3 wood, or the lightning sword from 29 diamonds, with T or the button (`need` in `BLADES` sets the prices). Each giant leaves one of the others. Swap them under More. They hit a fifth harder than your everyday sword, so they get stronger along with it
@@ -60,7 +60,7 @@ Progress is saved in each player's own browser. To carry on somewhere else, open
 
 ## Change the game
 
-The owner's fire sword beats any creature in one hit. It is unlocked by a secret code, typed as the player name on the start screen or opened once as `#sword=code`, and that browser then remembers it. Only a SHA-256 fingerprint of the code (`OWNER` in `index.html`) is in this repository, so never commit the code itself. To change the code, replace the fingerprint with the SHA-256 of `treehouse:` followed by 14 lowercase letters and digits.
+The owner's fire sword hits for 70, a little more than any other sword: small creatures fall in one hit, a troll in three, a dragon in five. Change `d` in the `SWORDS.push` line to tune it. It is unlocked by a secret code, typed as the player name on the start screen or opened once as `#sword=code`, and that browser then remembers it. Only a SHA-256 fingerprint of the code (`OWNER` in `index.html`) is in this repository, so never commit the code itself. To change the code, replace the fingerprint with the SHA-256 of `treehouse:` followed by 14 lowercase letters and digits.
 
 Most numbers are near the top of the script in `index.html`, under "rules you can tune": monster health, sword damage, day length and so on. Upgrade costs are in `HOUSES` and `HEARTS`. Shop prices are in `GOODS`, and the wizard's spells are in `SPELLS`.
 
