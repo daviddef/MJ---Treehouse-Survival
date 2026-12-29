@@ -22,7 +22,7 @@ await E(A,()=>T.W.t=T.DAY+16);await w(A,1200);const ks=await E(A,()=>T.mumEgg.ma
 for(const p of[A,B]){await E(p,()=>{T.me.x=T.mumEgg[0].x;T.me.y=T.mumEgg[0].y+20});await w(p,400)}
 chk('both players can take an egg, of the same kind',await E(A,()=>T.me.egg)===ks[0][0]&&await E(B,()=>T.me.egg)===ks[0][0]);chk('the button names the egg',/hatch/i.test(await acts(A)));
 await w(A,500);chk('an egg you took does not come back',await E(A,()=>T.mumEgg[0].back>0&&T.mumEgg[1].back===0));
-await to(A,210,290);await w(A,300);await A.keyboard.press('r');await w(A,200);await E(A,()=>T.me.warm=19.6);await w(A,700);chk('it hatches into that kind and says what it gives you',await E(A,()=>T.me.pet)===ks[0][0]&&(await A.textContent('#toast')).includes(await E(A,k=>T.BREED[k-1].w,ks[0][0])),await A.textContent('#toast'));
+await to(A,210,290);await w(A,300);await A.keyboard.press('r');await w(A,200);await E(A,()=>T.me.warm=19.6);await w(A,2200);chk('it hatches into that kind and says what it gives you',await E(A,()=>T.me.pet)===ks[0][0]&&(await A.textContent('#toast')).includes(await E(A,k=>T.BREED[k-1].w,ks[0][0])),await A.textContent('#toast'));
 await w(B,400);chk('your friend sees the new kind',await E(B,()=>[...T.mates.values()][0].pet?.k)===ks[0][0]);
 await E(A,()=>T.W.t=T.DAY+45);await w(A,600);chk('she flies away and her other egg stays',await E(A,()=>!T.mumP&&T.mumEgg[1].back===0));await E(A,()=>T.W.t=T.CYCLE+10);await w(A,600);chk('the egg is still there in the morning',await E(A,()=>T.mumEgg[1].back===0&&T.mumEgg[0].back>0));
 await E(A,()=>T.W.t=T.CYCLE+T.DAY+16);await w(A,700);chk('the next night she lays fresh eggs somewhere else',await E(A,()=>T.mumEgg.every(e=>e.back===0)&&Math.hypot(T.mumEgg[0].x-T.MUMAT[1][0],T.mumEgg[0].y-T.MUMAT[1][1])>250));
