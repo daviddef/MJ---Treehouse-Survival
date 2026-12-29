@@ -33,7 +33,7 @@ ok('a picture for everything',await p.locator('#leaf canvas').count()===await E(
 const ink=await E(()=>[...document.querySelectorAll('#leaf canvas')].map(c=>{const d=c.getContext('2d').getImageData(0,0,192,192).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>40)n++;return n/36864}));ok('no picture is empty or a full square',ink.every(v=>v>.05&&v<.95),ink.map(v=>v.toFixed(2)).join(' '));
 await p.locator('#leaf .cards button').nth(4).click();ok('a tap tells you about it',/sun burns it|Comes out/.test(await p.textContent('.fact')),await p.textContent('.fact'));
 await E(()=>document.querySelector('#leaf').scrollTop=9999);await w(200);await shot('book2');await p.keyboard.press('j');
-const pg=await E(()=>{T.me.pg=0;T.me.zoo=524286;T.met('r');return T.me.gold});await w(900);ok('a full page pays 40 gold once',await E(g=>T.me.pg===1&&T.me.gold===g+40,pg));await w(900);ok('and only once',await E(g=>T.me.gold===g+40,pg));
+const pg=await E(()=>{T.me.pg=0;T.me.zoo=2**T.ZOO.length-2;T.met('r');return T.me.gold});await w(900);ok('a full page pays 40 gold once',await E(g=>T.me.pg===1&&T.me.gold===g+40,pg));await w(900);ok('and only once',await E(g=>T.me.gold===g+40,pg));
 ok('a friend who helped gets the entry but not the kill',await E(()=>{T.me.zoo=0;const k=T.me.kills;T.hear('k',32+2+T.ZOO.indexOf('g'));return T.me.kills===k&&T.me.zoo===1<<14}));
 ok('an old host’s message still counts',await E(()=>{const k=T.me.kills;T.hear('k',1);return T.me.kills===k+1&&T.me.zoo===1<<14}));
 // ranks
