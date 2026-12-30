@@ -44,7 +44,7 @@ A 2D bird's-eye survival game for one or more players. You start in a forest wit
 - Music that is made up as you play, from the time of day and the danger near you (`playBeat`). Turn it off under More
 - Works with a game controller (`padRead`)
 - One small message at a time (`toast`), clear of the player and the buttons. The newest wins, two can wait, and old news is dropped
-- On phones the side buttons live behind one Menu button that opens and closes them, climbing and upgrades are icons (`ICON`), a tap on the little map opens the big one, and the goal card folds down to its title until you tap it (`phoneHud`, `menuGo`)
+- On phones the side buttons live behind one Menu button, between the bars and the little map, that opens and closes them, Dragon always stays in view, climbing and upgrades are icons (`ICON`), a tap on the little map opens the big one, and the goal card folds down to its title until you tap it (`phoneHud`, `menuGo`)
 - About and How to play, on the start screen and under More (`tour`). Eight short scenes tell the story and thirteen show how to play, all played live by the game itself, with a last page that numbers every button. The scenes run in a world of their own: `flip` swaps the real one out for a single frame and back again, so a scene can never touch a saved game. A new top-level `let` that a scene could change must be added to the list in `tour`
 - Zoom with the two magnifier buttons, + and -, the mouse wheel or a two-finger pinch (`zoomTo`, `NEAR`). Only the forest zooms. The page itself is kept from zooming, and if a phone zooms it anyway the page is shrunk back so every button stays on screen (`refit`)
 
